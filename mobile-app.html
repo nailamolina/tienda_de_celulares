@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4a6cf7">
+    <meta name="description" content="Tienda de celulares - Aplicación móvil para comprar los mejores smartphones">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Tienda de Celulares</title>
+    <link rel="stylesheet" href="mobile-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="img/app-icon.svg">
+    <script>
+        // Registrar el Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js').then(function(registration) {
+                    console.log('Service Worker registrado con éxito:', registration.scope);
+                }).catch(function(error) {
+                    console.log('Error al registrar el Service Worker:', error);
+                });
+            });
+        }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra superior -->
+        <header class="app-header">
+            <button id="menu-toggle" class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="app-logo">
+                <h1>MobileTech</h1>
+            </div>
+            <div class="header-actions">
+                <button id="search-toggle">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Menú lateral -->
+        <nav id="side-menu" class="side-menu">
+            <div class="menu-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <p>Invitado</p>
+                        <a href="#" id="login-btn">Iniciar sesión</a>
+                    </div>
+                </div>
+                <button id="close-menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="menu-items">
+                <li><a href="#home" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="#catalogo"><i class="fas fa-mobile-alt"></i> Catálogo</a></li>
+                <li><a href="#ofertas"><i class="fas fa-tag"></i> Ofertas</a></li>
+                <li><a href="#favoritos"><i class="fas fa-heart"></i> Favoritos</a></li>
+                <li><a href="#pedidos"><i class="fas fa-box"></i> Mis Pedidos</a></li>
+                <li><a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+                <li><a href="#configuracion"><i class="fas fa-cog"></i> Configuración</a></li>
+            </ul>
+            <div class="menu-footer">
+                <p>Versión 1.0.0</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Barra de búsqueda -->
+        <div id="search-bar" class="search-bar">
+            <div class="search-input-container">
+                <input type="text" id="search-input" placeholder="Buscar celulares...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <button id="close-search"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <main class="app-content">
+            <!-- Sección Home -->
+            <section id="home" class="section active">
+                <!-- Banner principal -->
+                <div class="main-banner">
+                    <div class="banner-content">
+                        <h2>Bienvenido a MobileTech</h2>
+                        <p>Los mejores celulares al mejor precio</p>
+                    </div>
+                </div>
+
+                <!-- Categorías rápidas -->
+                <div class="quick-categories">
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <p>Smartphones</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-tablet-alt"></i>
+                        </div>
+                        <p>Tablets</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <p>Accesorios</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        <p>Ofertas</p>
+                    </div>
+                </div>
+
+                <!-- Ofertas destacadas -->
+                <div class="section-header">
+                    <h2>Ofertas Destacadas</h2>
+                    <a href="#ofertas" class="view-all">Ver todas</a>
+                </div>
+                <div class="featured-products">
+                    <div class="product-card">
+                        <div class="discount-badge">-15%</div>
+                        <div class="product-image">
+                            <img src="img/placeholder-phone.svg" alt="Samsung Galaxy S21">
+                        </div>
+                        <div class="product-info">
+                            <h3>Samsung Galaxy S21</h3>
+                            <div class="product-price">
+                                <p class="old-price">$799</p>
+                                <p class="current-price">$679</p>
+                            </div>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(120)</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="1">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="add-to-favorites" data-id="1">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="discount-badge">-20%</div>
+                        <div class="product-image">
+                            <img src="img/placeholder-phone.svg" alt="iPhone 13">
+                        </div>
+                        <div class="product-info">
+                            <h3>iPhone 13</h3>
+                            <div class="product-price">
+                                <p class="old-price">$899</p>
+                                <p class="current-price">$719</p>
+                            </div>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(98)</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" data-id="2">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="add-to-favorites" data-id="2">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Productos populares -->
+                <div class="section-header">
+                    <h2>Productos Populares</h2>
+                    <a href="#catalogo" class="view-all">Ver todos</a>
+                </div>
+                <div class="popular-products" id="popular-products">
+                    <!-- Se cargarán dinámicamente desde JavaScript -->
+                </div>
+            </section>
+
+            <!-- Sección Catálogo -->
+            <section id="catalogo" class="section">
+                <div class="section-header">
+                    <h2>Catálogo de Productos</h2>
+                </div>
+                <div class="filter-options">
+                    <button id="filter-toggle">
+                        <i class="fas fa-filter"></i> Filtrar
+                    </button>
+                    <select id="sort-options">
+                        <option value="popular">Más populares</option>
+                        <option value="price-low">Precio: Menor a Mayor</option>
+                        <option value="price-high">Precio: Mayor a Menor</option>
+                        <option value="newest">Más recientes</option>
+                    </select>
+                </div>
+                <div id="filter-panel" class="filter-panel">
+                    <div class="filter-section">
+                        <h3>Marca</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Samsung"> Samsung
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Apple"> Apple
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Xiaomi"> Xiaomi
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="brand" value="Huawei"> Huawei
+                            </label>
+                        </div>
+                    </div>
+                    <div class="filter-section">
+                        <h3>Precio</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="all" checked> Todos los precios
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="low"> Menos de $300
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="medium"> $300 - $700
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="high"> Más de $700
+                            </label>
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button id="apply-filters" class="btn primary">Aplicar</button>
+                        <button id="reset-filters" class="btn secondary">Restablecer</button>
+                    </div>
+                </div>
+                <div id="products-grid" class="products-grid">
+                    <!-- Se cargarán dinámicamente desde JavaScript -->
+                </div>
+                <div class="load-more">
+                    <button id="load-more-btn" class="btn">Cargar más</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Barra de navegación inferior -->
+        <nav class="bottom-nav">
+            <a href="#home" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </a>
+            <a href="#catalogo" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Catálogo</span>
+            </a>
+            <a href="#ofertas" class="nav-item">
+                <i class="fas fa-tag"></i>
+                <span>Ofertas</span>
+            </a>
+            <a href="#favoritos" class="nav-item">
+                <i class="fas fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="#cuenta" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Cuenta</span>
+            </a>
+        </nav>
+
+        <!-- Modal del carrito -->
+        <div id="cart-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Carrito de Compras</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items">
+                        <!-- Los items del carrito se cargarán dinámicamente -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="cart-total">
+                        <p>Total: <span id="cart-total">$0</span></p>
+                    </div>
+                    <button id="checkout-btn" class="btn primary">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de detalles del producto -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Detalles del Producto</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="product-details">
+                        <!-- Los detalles del producto se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificaciones -->
+        <div id="notification-container" class="notification-container"></div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/mobile-app.js"></script>
+</body>
+</html>

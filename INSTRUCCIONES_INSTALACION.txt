@@ -1,0 +1,50 @@
+INSTRUCCIONES PARA INSTALAR LA APLICACIÓN MÓVIL EN TU CELULAR
+==========================================================
+
+Para instalar la aplicación de la Tienda de Celulares en tu dispositivo móvil, sigue estos pasos:
+
+OPCIÓN 1: INSTALACIÓN DIRECTA (RECOMENDADA)
+-------------------------------------------
+
+1. Copia todos los archivos de esta carpeta a un servidor web o utiliza un servicio de hosting gratuito como:
+   - GitHub Pages
+   - Netlify
+   - Vercel
+   - Firebase Hosting
+
+2. Una vez subidos los archivos, accede a la URL del sitio desde tu celular usando Chrome (Android) o Safari (iOS).
+
+3. Navega a la página "mobile-app.html".
+
+4. Para instalar en Android:
+   - Aparecerá automáticamente un banner "Añadir a pantalla de inicio"
+   - O abre el menú de Chrome (tres puntos) y selecciona "Instalar aplicación"
+
+5. Para instalar en iOS:
+   - Toca el botón de compartir (cuadrado con flecha hacia arriba)
+   - Selecciona "Añadir a pantalla de inicio"
+
+OPCIÓN 2: INSTALACIÓN LOCAL (PARA PRUEBAS)
+------------------------------------------
+
+1. Conecta tu computadora y celular a la misma red WiFi.
+
+2. En tu computadora, instala un servidor web simple como:
+   - Python: Ejecuta "python -m http.server" en esta carpeta
+   - Node.js: Instala "http-server" y ejecútalo en esta carpeta
+
+3. Obtén la dirección IP de tu computadora (ejecuta "ipconfig" en Windows).
+
+4. En tu celular, abre el navegador y navega a: http://[IP-DE-TU-COMPUTADORA]:8000/mobile-app.html
+
+5. Sigue los pasos de instalación mencionados en la Opción 1 (pasos 4 o 5).
+
+NOTA IMPORTANTE
+--------------
+Para que la instalación funcione correctamente, asegúrate de que:
+- Todos los archivos estén en la misma carpeta
+- El archivo sw.js esté en la raíz del sitio
+- Estés usando un navegador moderno (Chrome, Safari, Firefox)
+- El sitio se sirva a través de HTTPS (para sitios en producción)
+
+¡Disfruta de tu nueva aplicación de Tienda de Celulares!
